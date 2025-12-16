@@ -3,8 +3,7 @@
 
 int bias = 2;
 auto inputs= {1,2,3};
-int w;
-auto weights= {7,8,9};
+auto weights= {0.7,0.8,0.9};
 
 class Nueron{
     public:
@@ -15,19 +14,24 @@ double sigmoid(auto input) {
 }
 
 
-void weightv(int w){
-    double weights_in = sigmoid(w);
-}
-
 void activation(int nu){
     sigmoid(nu);
 }
 
-void nueron_chickenbob(int input, int weights_in){
-    int nu=(input + weights_in)+bias;
+void nueron_chickenbob(int input, int weights){
+    int nu=(input * weights)+bias;
     activation(nu);
+    return activation(nu);
+}
+};
+
+int nueron(){
+
+    Nueron nueron1;
+    nueron1.sigmoid(inputs);
+    nueron1.nueron_chickenbob(inputs, weights);
+    return 0;
+    
     
 }
-
-};
 
